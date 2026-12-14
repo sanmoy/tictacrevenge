@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Tic Tac Toe Revenge</title>
+    <meta name="description" content="Tic Tac Toe Revenge: 5×5, 4 in a row, with a twist. The computer is very strong. Yes.. you can win.">
+    <!-- Apply the saved theme before first paint (no flash). Themes: see THEMES in game.js. -->
+    <script>
+        (function () {
+            var ok = ['paper', 'midnight', 'sage', 'mono'], t = null;
+            try { t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('ttr-theme'); } catch (e) {}
+            if (ok.indexOf(t) >= 0) document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@500;700&display=swap">
+    <!-- ASSET VERSION: bump ?v= on every deploy (also passed to the worker) -->
+    <link rel="stylesheet" href="style.css?v=20261214d">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Side column: title, options, rules (stacks around the board on phones) -->
+        <div class="col-side">
+            <header class="header">
+                <button id="theme-btn" class="icon-btn" title="Change theme" aria-label="Change theme">🎨</button>
+                <h1 id="game-title">Tic Tac Toe Revenge<button class="rules-star" id="rules-star" title="See the rules" aria-label="See the rules">★</button></h1>
+                <p class="subtitle">5×5 · 4 in a row · Yes.. You can win<span class="rules-hint"><span class="sep"> · </span><a href="#rules" class="rules-link" id="rules-link">★ Rules below</a></span></p>
+            </header>
+
+            <div class="controls">
+                <div class="control-row">
+                    <span class="control-label">Mode</span>
+                    <div class="btn-group">
+                        <button id="mode-pve" class="btn-option active">vs Computer</button>
+                        <button id="mode-pvp" class="btn-option">vs Human</button>
+                    </div>
+                </div>
+
+                <!-- vs Computer only -->
+                <div class="control-row pve-only" id="pve-settings">
+                    <span class="control-label">Play As</span>
+                    <div class="btn-group">
+                        <button id="play-x" class="btn-option active">X (First)</button>
+                        <button id="play-o" class="btn-option">O (Second)</button>
+                    </div>
+                </div>
+
+                <!-- Use the lifeline (Player 2 / O only) -->
+                <div class="control-row" id="lifeline-row">
+                    <span class="control-label" id="lifeline-label">Player 2 Lifeline</span>
+                    <button id="lifeline-btn" class="btn-lifeline" disabled>Use Lifeline</button>
+                </div>
+
+                <button id="reset-btn" class="btn-primary">New Game</button>
+            </div>
+
+            <section class="rules-panel" id="rules">
+                <h3>★ Rules &amp; Twist</h3>
+                <ul>
+                    <li>Get 4 marks in a row, column, or diagonal on the 5×5 board to win. X always goes first.</li>
+                    <li><strong>The Twist:</strong> you can't play in any square touching (even diagonally) your opponent's last move.</li>
+                    <li>Blocked squares are shown striped.</li>
+                    <li><strong>Lifeline:</strong> Only once for Player 2, the constraint (twist) is waived. Click "Use Lifeline" during turn.</li>
+                    <li>If the board fills up with no winner, the game is a <strong>Draw</strong>.</li>
+                    <li>If squares are left but the player to move can't use any of them, the game is a <strong>Draw (Stalemate)</strong>.</li>
+                    <li><strong>Revenge:</strong> the computer is very strong, but as X you can beat it if you play really well.</li>
+                </ul>
+            </section>
+        </div>
+
+        <!-- Play column: status + board -->
+        <div class="col-play">
+            <div class="status-bar">
+                <span id="status-text">Player X's Turn</span>
+                <span id="turn-dot" class="turn-dot x-turn"></span>
+            </div>
+            <p id="notice" class="notice" hidden></p>
+            <div class="board-wrap">
+                <div class="board-container" id="board"><!-- built by game.js --></div>
+                <div id="thinking-overlay" class="thinking-overlay">
+                    <div class="spinner"></div>
+                    <div class="thinking-text">AI is thinking…</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">© 2026 AB &amp; SR · All rights reserved</footer>
+
+    <!-- Game over -->
+    <div id="result" class="result-backdrop" hidden>
+        <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+            <div class="result-emoji" id="result-emoji">🏆</div>
+            <h2 id="result-title">You win!</h2>
+            <p id="result-text"></p>
+            <div class="result-actions">
+                <button id="result-new" class="btn-primary">New Game</button>
+                <button id="result-close" class="btn-secondary">View Board</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="rules.js?v=20261214d"></script>
+    <script src="game.js?v=20261214d"></script>
+</body>
+</html>
