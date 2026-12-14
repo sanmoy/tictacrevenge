@@ -10,7 +10,7 @@ importScripts('rules.js' + self.location.search, 'engine.js' + self.location.sea
 const TIME_MS = 2000;                     // per-move search budget (phones are the target)
 // Chance that the computer as X opens on a random losing cell instead of a winning one, so the
 // winning opening can't be read off its play. The book covers those openings too (decoys).
-const DECOY_RATE = 0.7;     // winning opening 30% (7.5% per winning cell), decoy 70% (~3.3% per other cell)
+const DECOY_RATE = 0.5;     // winning opening 50% (12.5% per winning cell), decoy 50% (~2.4% per other cell)
 const engine = RevengeEngine.createEngine({ ttBits: 21 }); // ~2M TT slots, ~20 MB
 
 self.onmessage = function (e) {
