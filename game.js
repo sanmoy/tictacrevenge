@@ -24,6 +24,9 @@ const lifelineEnabled = true;
 let lifelineSpent = false;   // used in this game
 let lifelineActive = false;  // armed by the "Use Lifeline" button for this turn
 let statusAnnouncement = ''; // temporary prefix, e.g. "AI used its Lifeline! "
+let announceTimer = 0;
+let lifelineCell = -1;       // square played with the lifeline (corner flag)
+let lifelineBy = '';        // 'AI' / 'you' / 'O', shown on the spent button
 
 // Themes: cycle order = this list. CSS lives in style.css under [data-theme="..."].
 // The choice is kept in localStorage ('ttr-theme'); ?theme=<name> forces one (see index.html).
@@ -178,7 +181,10 @@ function resetGame() {
     winningCells = [];
     lifelineSpent = false;
     lifelineActive = false;
+    lifelineCell = -1;
+    lifelineBy = '';
     statusAnnouncement = '';
+    clearTimeout(announceTimer);
     aiRequestId++;
     hideThinking();
     hideResult();
@@ -195,6 +201,14 @@ function handleCellClick(index) {
         return;
     }
     executeMove(index);
+}
+
+// One-off flash on the lifeline button and row when the lifeline is spent.
+function flashLifelineSpent() {
+    const row = document.getElementById('lifeline-row');
+    row.classList.remove('just-spent');
+    row.offsetHeight; // reflow, restarts the animation
+    row.classList.add('just-spent');
 }
 
 function triggerCellShake(index) {
@@ -216,10 +230,14 @@ function executeMove(index) {
     // Playing a blocked square as O spends the lifeline
     if (lifelineEnabled && R.usesLifeline(index, lastMove, currentPlayer)) {
         lifelineSpent = true;
+        lifelineCell = index;
+        lifelineBy = gameMode !== 'pve' ? 'O' : currentPlayer === aiColor ? 'AI' : 'you';
         stats.lifeline = gameMode !== 'pve' ? 'o_player' : currentPlayer === aiColor ? 'ai' : 'player';
         statusAnnouncement = gameMode !== 'pve' ? 'Player O used Lifeline! '
             : currentPlayer === aiColor ? 'AI used its Lifeline! ' : 'You used your Lifeline! ';
-        setTimeout(() => { statusAnnouncement = ''; updateUI(); }, 3000);
+        clearTimeout(announceTimer);
+        announceTimer = setTimeout(() => { statusAnnouncement = ''; updateUI(); }, 4000);
+        flashLifelineSpent();
     }
     lifelineActive = false;
 
@@ -252,6 +270,7 @@ function updateUI() {
             cell.textContent = board[idx];
             cell.classList.add(board[idx] === 'X' ? 'x-mark' : 'o-mark');
             if (idx === lastMove) cell.classList.add('last-move-cell');
+            if (idx === lifelineCell) cell.classList.add('lifeline-cell');
             if (winningCells.includes(idx)) cell.classList.add('winning-cell');
         } else if (!winner) {
             if (lastMove !== -1 && R.isAdjacent(idx, lastMove)) cell.classList.add('blocked-cell');
@@ -263,13 +282,16 @@ function updateUI() {
     const btnLifeline = document.getElementById('lifeline-btn');
     if (lifelineSpent) {
         btnLifeline.disabled = true;
-        btnLifeline.textContent = 'Lifeline (Spent)';
+        btnLifeline.textContent = `Used by ${lifelineBy}`;
         btnLifeline.classList.remove('active');
+        btnLifeline.classList.add('spent');
     } else if (canUseLifelineNow()) {
+        btnLifeline.classList.remove('spent');
         btnLifeline.disabled = false;
         btnLifeline.textContent = lifelineActive ? 'Cancel Lifeline' : 'Use Lifeline';
         btnLifeline.classList.toggle('active', lifelineActive);
     } else {
+        btnLifeline.classList.remove('spent');
         btnLifeline.disabled = true;
         btnLifeline.textContent = 'Use Lifeline';
         btnLifeline.classList.remove('active');
@@ -277,6 +299,7 @@ function updateUI() {
 
     // Status bar
     const statusText = document.getElementById('status-text');
+    statusText.parentElement.classList.toggle('announce', !!statusAnnouncement && !winner);
     const turnDot = document.getElementById('turn-dot');
     if (winner) {
         turnDot.style.display = 'none';

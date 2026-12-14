@@ -279,8 +279,25 @@ button { font-family: inherit; }
 .btn-lifeline.active { outline: 2px solid var(--lifeline); outline-offset: 2px; animation: heartbeat 1.5s infinite ease-in-out; }
 .btn-lifeline:disabled { background: transparent; color: var(--muted); border-color: var(--card-border); cursor: not-allowed; }
 @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+/* Spent: stays in the lifeline colour, diagonally striped, so it reads as "used" at a glance */
+.btn-lifeline.spent:disabled {
+    background: repeating-linear-gradient(-45deg,
+        color-mix(in srgb, var(--lifeline) 22%, transparent) 0 5px, transparent 5px 10px);
+    color: var(--lifeline);
+    border: var(--border-w) dashed var(--lifeline);
+}
+/* The moment it is spent: the row flashes and the button shakes */
+#lifeline-row.just-spent { animation: lifeline-flash 1.8s ease-out; border-radius: calc(var(--radius) - 6px); }
+#lifeline-row.just-spent .btn-lifeline { animation: lifeline-shake .5s ease-in-out 2; }
+@keyframes lifeline-flash {
+    0%, 30%, 60% { background: color-mix(in srgb, var(--lifeline) 28%, transparent); }
+    15%, 45%, 100% { background: transparent; }
+}
+@keyframes lifeline-shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
 
 /* ============================== status ============================== */
+/* Temporary announcement (e.g. "AI used its Lifeline!") in the lifeline colour */
+.status-bar.announce #status-text { color: var(--lifeline); animation: heartbeat 1s ease-in-out 3; }
 .status-bar {
     display: flex;
     justify-content: center;
@@ -350,6 +367,17 @@ button { font-family: inherit; }
 /* Last move: ring in that mark's colour */
 .cell.last-move-cell.x-mark { box-shadow: inset 0 0 0 3px var(--x); }
 .cell.last-move-cell.o-mark { box-shadow: inset 0 0 0 3px var(--o); }
+
+/* Square played with the lifeline: corner flag in the lifeline colour, for the rest of the game */
+.cell.lifeline-cell::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    border-top: 18px solid var(--lifeline);
+    border-left: 18px solid transparent;
+    border-top-right-radius: calc(var(--cell-radius) - 3px);
+}
 
 /* Blocked (touching the opponent's last move): striped */
 .cell.blocked-cell {
