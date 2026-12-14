@@ -13,11 +13,39 @@
             if (ok.indexOf(t) >= 0) document.documentElement.setAttribute('data-theme', t);
         })();
     </script>
+    <!-- Google Analytics 4 (own "Tic Tac Revenge" property, see docs/ANALYTICS.md). Only the live site sends data;
+         elsewhere gtag() just fills window.dataLayer. Events: game.js ANALYTICS, docs/ANALYTICS.md.
+         player_id: random anonymous ID kept in this browser (localStorage ttr-player), so the dashboard can
+         list players; it identifies a browser, not a person. -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        window.TTR_PLAYER_ID = (function () {
+            var id = null;
+            try { id = localStorage.getItem('ttr-player'); } catch (e) {}
+            if (!/^P[0-9A-Z]{8}$/.test(id || '')) {
+                id = 'P';
+                for (var i = 0; i < 8; i++) id += '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ'.charAt(Math.floor(Math.random() * 34));
+                try { localStorage.setItem('ttr-player', id); } catch (e) {}
+            }
+            return id;
+        })();
+        if (location.hostname === 'nascentsoftware.com') {
+            var ga = document.createElement('script');
+            ga.async = true;
+            ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-N9WEY9LX4G';
+            document.head.appendChild(ga);
+            gtag('js', new Date());
+            gtag('set', 'user_properties', { player_id: window.TTR_PLAYER_ID });
+            // ?analytics=debug shows this browser's events in Analytics > Admin > DebugView
+            gtag('config', 'G-N9WEY9LX4G', /[?&]analytics=debug/.test(location.search) ? { debug_mode: true } : {});
+        }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@500;700&display=swap">
     <!-- ASSET VERSION: bump ?v= on every deploy (also passed to the worker) -->
-    <link rel="stylesheet" href="style.css?v=20261214e">
+    <link rel="stylesheet" href="style.css?v=20261214f">
 </head>
 <body>
     <div class="game-container">
@@ -102,7 +130,7 @@
         </div>
     </div>
 
-    <script src="rules.js?v=20261214e"></script>
-    <script src="game.js?v=20261214e"></script>
+    <script src="rules.js?v=20261214f"></script>
+    <script src="game.js?v=20261214f"></script>
 </body>
 </html>

@@ -19,7 +19,8 @@ Positioning: "you can win". With perfect play X can force a win, but only with t
 - `game.js` — state, UI rendering, controls, win highlight, draw/stalemate detection, result dialog, themes. All rule logic goes through `RevengeRules`.
 - Landing page: Mode (vs Computer / vs Human), Play As (X First / O Second, default X; vs Computer only), Use Lifeline button, New Game. No lifeline On/Off option: without the lifeline X wins from most openings, which breaks the "you can win" challenge. `lifelineEnabled` stays as a constant `true` (the engine and rules still accept it). One AI level (no difficulty).
 - Worker protocol: post `{ id, board, lastMove, turn, lifelineSpent, lifelineEnabled }`, receive `{ id, move, lifelineUsed, value }`. game.js drops replies whose id is stale (game reset) and rejects illegal moves. The engine may take several seconds; the "AI is thinking…" overlay shows after 700 ms.
-- No analytics, no feedback link (unlike tictactwist).
+- `docs/ANALYTICS.md` — Google Analytics 4 (own "Tic Tac Revenge" property 569678892, G-N9WEY9LX4G), anonymous per-browser Player ID (localStorage `ttr-player`), events and custom definitions. **Update it when changing events in game.js, and register new parameters in GA before publishing them.** gtag only loads on nascentsoftware.com; test locally with `?analytics=debug` and read `window.dataLayer`.
+- No feedback link yet (unlike tictactwist).
 
 ## Engine
 `engine.js`, `engine-worker.js` and `tools/` are documented in `docs/ENGINE.md`.
