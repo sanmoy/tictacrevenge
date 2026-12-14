@@ -1,6 +1,6 @@
 # Analytics (Google Analytics 4)
 
-Status (2026-12-14): own GA4 property created and custom definitions registered; code on branch `analytics` (not yet live). Template: `../tictactwist/docs/ANALYTICS.md`.
+Status (2026-12-14): live on nascentsoftware.com; own GA4 property with custom definitions registered; dashboard built (below). Template: `../tictactwist/docs/ANALYTICS.md`.
 
 ## Setup
 - Property: **"Tic Tac Revenge"** (GA account nascentsoftware 362063361, property **569678892**). Web stream "Tic Tac Revenge Web" (stream 16546787122, `https://nascentsoftware.com`), measurement ID **G-N9WEY9LX4G**. Settings: US, Los Angeles time, USD, Games, Small.
@@ -47,5 +47,7 @@ Custom definitions only apply to data received **after** they are registered, so
 - `game_name` is sent but not registered (the property only holds this game).
 
 ## Dashboard
-Planned (Data Studio, nascentsoftware Google account): summary scorecards like Tic Tac Twist, plus a **players table** — Player ID, Games Started, Wins, Losses, Draws, Abandons, User engagement (time on site), Game Duration (time in games), sorted by Games Started descending — with cross-filtering: clicking a player filters the page's other charts (games per day, results by side, AI opening) to that player.
+Data Studio report **"Tic Tac Revenge - Player Dashboard"** (nascentsoftware Google account): https://datastudio.google.com/reporting/e795b95c-a0b5-4b2c-b12b-240ff0859c1f — data source: GA4 property 569678892. Reports lag a few hours behind GA Realtime.
+- **Overview** page: copy of the Tic Tac Twist overview (active users, games started, time per player, game length, moves per game, users over time, country, events, new vs returning, games by player side).
+- **Players** page: players table — Player ID (`player_id`), Games Started, Wins, Losses, Draws, Abandons, Game Duration, User engagement — sorted by Games Started descending, 100 rows per page. Cross-filtering is on: clicking a player filters the page's other charts (Games Started / Wins / Losses by date, and Wins / Losses / Draws by player side) to that player.
 Cost: Data Studio and the GA4 connector are free. Per-player rows are fine for hundreds to low thousands of players; with many thousands GA may group the long tail into an "(other)" row, which doesn't matter for a table sorted by most games.
