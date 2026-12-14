@@ -1,4 +1,4 @@
-// Tic Tac Toe Revenge — AI Web Worker.
+// Tic Tac Revenge — AI Web Worker.
 // Opening book (book.js) for the first plies, then exact search with a time budget, then a
 // heuristic fallback. See docs/ENGINE.md.
 // Message in:  { id, board, lastMove, turn, lifelineSpent, lifelineEnabled }

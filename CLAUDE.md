@@ -1,4 +1,4 @@
-# Tic Tac Toe Revenge — project guide for Claude
+# Tic Tac Revenge — project guide for Claude
 
 5×5 tic-tac-toe, 4 in a row, with the adjacency twist and a one-time lifeline for Player 2 (always on). Ported from Tic Tac Twist (4×4, `../tictactwist`). Static site: plain HTML/CSS/JS, no build.
 
@@ -6,11 +6,11 @@ Positioning: "you can win". With perfect play X can force a win, but only with t
 
 ## Run
 - `python3 -m http.server 8791` from repo root, open http://localhost:8791 (8790 = tictactwist; 8000/8765 used by other local projects).
-- `.claude/launch.json` defines the `tictactoerevenge` preview config.
+- `.claude/launch.json` defines the `tictacrevenge` preview config.
 - Must be served over HTTP: the computer player runs in a Web Worker. There is no main-thread fallback; under `file://` the page shows a "serve over HTTP" notice (vs Human still works).
 
 ## Publish
-- GitHub Pages serves `main` (repo root) at https://nascentsoftware.com/tictactoerevenge/ — merging to main redeploys (~1 min). Every file in the repo is public there.
+- GitHub Pages serves `main` (repo root) at https://nascentsoftware.com/tictacrevenge/ — merging to main redeploys (~1 min). Every file in the repo is public there.
 - **Bump the `?v=` asset version in index.html on every deploy** (all local css/js includes; game.js passes it on to the worker URL, and the worker to its importScripts).
 
 ## Files

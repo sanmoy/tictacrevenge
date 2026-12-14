@@ -1,4 +1,4 @@
-/* Tic Tac Toe Revenge — layout is shared; each theme only sets the variables below.
+/* Tic Tac Revenge — layout is shared; each theme only sets the variables below.
    Themes: paper (default), midnight, sage, mono. The 🎨 button cycles them (game.js THEMES). */
 
 :root, [data-theme="paper"] {

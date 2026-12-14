@@ -2,7 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "tictactoerevenge",
+      "name": "tictacrevenge",
       "runtimeExecutable": "sh",
       "runtimeArgs": [
         "-c",
