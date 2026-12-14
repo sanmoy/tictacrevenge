@@ -1,10 +1,10 @@
-# Tic Tac Toe Revenge
+# Tic Tac Revenge
 
 5×5 tic-tac-toe, 4 in a row wins, with a twist: you can't play next to (even diagonally) your opponent's last move. Player 2 (O) has a one-time lifeline that waives the twist.
 
 **Yes.. You can win.** The computer is very strong, but with perfect play the first player (X) can force a win. Find it.
 
-Play: https://nascentsoftware.com/tictactoerevenge/
+Play: https://nascentsoftware.com/tictacrevenge/
 
 ## Run locally
 

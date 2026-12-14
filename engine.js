@@ -1,4 +1,4 @@
-// Tic Tac Toe Revenge — game engine (exact solver core).
+// Tic Tac Revenge — game engine (exact solver core).
 // 5x5, 4 in a row, twist (no move adjacent to the opponent's last move), optional O lifeline.
 //
 // Bitboards: X and O are 25-bit ints. Negamax + alpha-beta over W/D/L values

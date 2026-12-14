@@ -1,4 +1,4 @@
-// Tic Tac Toe Revenge — board rules (single source of truth).
+// Tic Tac Revenge — board rules (single source of truth).
 // 5x5 board, 4 in a row wins (rows, columns, diagonals: 28 lines).
 // Twist: a player may not play in any cell adjacent (8-neighbourhood) to the opponent's last move.
 // Lifeline (optional, O only): one move that ignores the twist.

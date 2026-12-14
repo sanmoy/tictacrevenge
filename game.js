@@ -1,4 +1,4 @@
-// Tic Tac Toe Revenge — client controller.
+// Tic Tac Revenge — client controller.
 // 5x5 board, 4 in a row. Board state, UI rendering, event handlers; the computer player runs in
 // engine-worker.js. All rule logic comes from rules.js (RevengeRules).
 
