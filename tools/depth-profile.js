@@ -1,6 +1,6 @@
 // How expensive is an exact solve at ply k? Samples plausible positions (heuristic play with noise)
 // and solves them with a node cap. Usage: node tools/depth-profile.js <lifeline 1|0> <samples> <cap>
-const E = require('../engine.js');
+const E = require('./engines').load().E; // ENGINE=vN, default champion
 const lifeline = process.argv[2] !== '0', S = +(process.argv[3] || 20), CAP = +(process.argv[4] || 5e7);
 let seed = 12345; const rnd = () => ((seed = (seed * 1103515245 + 12345) >>> 0) / 4294967296);
 const eng = E.createEngine({ ttBits: 22 });

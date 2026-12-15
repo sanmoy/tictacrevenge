@@ -21,7 +21,7 @@ Open http://localhost:8791.
 - `index.html`, `style.css` — UI and themes.
 - `game.js` — game state, rendering, controls; talks to the engine worker.
 - `rules.js` — board rules (single source of truth): 28 winning lines, twist, lifeline.
-- `engine.js`, `engine-worker.js` — the computer player (see `docs/ENGINE.md`).
+- `engine-worker.js`, `engines/` — the computer player: versioned engines + opening books, `engines/registry.js` names the champion (see `docs/ENGINE.md`, `docs/ENGINE_VERSIONING.md`).
 - `tools/` — engine/solver tools (Node).
 
 © 2026 AB & SR · All rights reserved

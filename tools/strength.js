@@ -6,14 +6,13 @@
 // Env: OPEN=random — opponent's first move random. DECOY=1 — AI as X always opens on a decoy
 // (losing) cell. OPP_RANDOM=0.3 — opponent plays a random move with that probability (weak human).
 const fs = require('fs'), path = require('path');
-const E = require('../engine.js');
+const ENG = require('./engines').load(); const E = ENG.E; // ENGINE=vN, default champion
 const lifeline = process.argv[2] !== '0', aiSide = process.argv[3] === 'O' ? 2 : 1;
 const G = +(process.argv[4] || 10), TIME = +(process.argv[5] || 700);
 let seed = +(process.argv[6] || 1); const OPPCAP = +(process.argv[7] || 3e7);
 const rnd = () => ((seed = (seed * 1103515245 + 12345) >>> 0) / 4294967296);
 const pick = a => a[Math.floor(rnd() * a.length)];
-const bookFile = path.join(__dirname, 'book-data.json');
-const book = {}; if (fs.existsSync(bookFile)) for (const [k, e] of Object.entries(JSON.parse(fs.readFileSync(bookFile)))) book[k] = e.m;
+const book = ENG.book;
 const ai = E.createEngine({ ttBits: 21 }), oracle = E.createEngine({ ttBits: 24 });
 
 // exact value (mover's view) of playing m in p, or null
