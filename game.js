@@ -69,7 +69,10 @@ function initWorker() {
     try {
         // Same asset version as the page, so the worker never mixes old and new files.
         const v = (document.querySelector('script[src^="game.js"]') || {}).src || '';
-        worker = new Worker('engine-worker.js' + (v.includes('?') ? v.slice(v.indexOf('?')) : ''));
+        const q = new URLSearchParams(v.includes('?') ? v.slice(v.indexOf('?')) : '');
+        const eng = new URLSearchParams(location.search).get('engine'); // testing: ?engine=vN
+        if (eng && /^v\d+$/.test(eng)) q.set('engine', eng);
+        worker = new Worker('engine-worker.js' + (q.toString() ? '?' + q : ''));
         worker.onmessage = (e) => applyAiMove(e.data);
         worker.onerror = (err) => {
             err.preventDefault && err.preventDefault();

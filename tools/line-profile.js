@@ -2,7 +2,7 @@
 // Usage: node tools/line-profile.js <lifeline 1|0> <seed> <capPerMove>
 // From a random X opening + random O reply, each ply: exact value of every legal move (node cap per
 // move), then a random move among the best proven ones. Prints total nodes per ply.
-const E = require('../engine.js');
+const E = require('./engines').load().E; // ENGINE=vN, default champion
 const lifeline = process.argv[2] !== '0', CAP = +(process.argv[4] || 5e7);
 let seed = +process.argv[3] || 1; const rnd = () => ((seed = (seed * 1103515245 + 12345) >>> 0) / 4294967296);
 const eng = E.createEngine({ ttBits: 22 });

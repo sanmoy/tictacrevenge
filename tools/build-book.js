@@ -1,17 +1,24 @@
 // Builds the opening book: for every position the AI can face in the first PLIES plies (AI plays
 // its book move, the human any legal move), the AI's move. Positions are deduplicated by
 // symmetry. Both lifeline variants and both AI sides.
-// Usage: node tools/build-book.js <plies> <workers> [out=book-data.json]
+// Usage: ENGINE=vN node tools/build-book.js <plies> <workers>   (writes engines/vN-book-data.json;
+// refuses a frozen version). Then ENGINE=vN node tools/export-book.js.
 // Decoy openings (AI as X opens on a losing cell on purpose; lifeline on only):
 //   DECOYS=0,7 node tools/build-book.js 8 12   — only the given opening cells, budgeted soft mode
 //   (Stage A looks for a win, then softResist). Budget per AI move by pieces on board: DECOY_MS.
 // Resumable: existing entries in the output file are reused.
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
-const E = require('../engine.js');
+const ENG = require('./engines'), I = ENG.info(); ENG.assertWritable(I);
+const E = ENG.load(I.version).E;
 const PLIES = +process.argv[2] || 6, W = +process.argv[3] || 8;
-const OUT = process.argv[4] || path.join(__dirname, 'book-data.json');
+const OUT = I.bookDataPath;
 const eng = E.createEngine({ ttBits: 16 });
 const book = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {}; // canonKey -> {m, v, s, ms}
+// BOOK_SEED=v1: reuse another version's entries whose source is in SEED_SOURCES (default 'solve':
+// proven wins/draws, which a new version computes identically when its Stages A/B are unchanged).
+// Only positions this build actually reaches are copied, so the new book holds no dead entries.
+const SEED = process.env.BOOK_SEED ? ENG.load(process.env.BOOK_SEED).bookData : {};
+const SEED_SOURCES = (process.env.SEED_SOURCES || 'solve').split(',');
 const save = () => fs.writeFileSync(OUT, JSON.stringify(book));
 
 // worker pool
@@ -49,6 +56,7 @@ async function run() {
     for (const q of level) frontier.set(E.canonical(q).key, q);
     for (let ply = decoy >= 0 ? 2 : aiSide === 1 ? 0 : 1; ply < PLIES; ply += 2) {
       const items = [...frontier.entries()].filter(([, q]) => !winsNow(q) && legal(q).length > 0);
+      for (const [k] of items) if (!book[k] && SEED[k] && SEED_SOURCES.includes(SEED[k].s)) book[k] = { ...SEED[k], seeded: process.env.BOOK_SEED };
       const todo = items.filter(([k]) => !book[k]);
       const ts = Date.now();
       const tag = `lifeline=${lifeline ? 'on' : 'off'} ai=${aiSide === 1 ? 'X' : 'O'}${decoy >= 0 ? ' decoy=' + decoy : ''} ply ${ply}`;

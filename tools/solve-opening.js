@@ -1,6 +1,6 @@
 // Exact value of an opening (X's first move) from X's view. Usage:
 //   node --max-old-space-size=4000 tools/solve-opening.js <cell 0-24> <lifeline 1|0> [ttBits]
-const E = require('../engine.js');
+const E = require('./engines').load().E; // ENGINE=vN, default champion
 const cell = +process.argv[2], lifeline = process.argv[3] !== '0';
 const eng = E.createEngine({ ttBits: +(process.argv[4] || 24) });
 const board = Array(25).fill(null); board[cell] = 'X';

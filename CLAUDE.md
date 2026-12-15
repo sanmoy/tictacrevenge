@@ -23,7 +23,7 @@ Positioning: "you can win". With perfect play X can force a win, but only with t
 - No feedback link yet (unlike tictactwist).
 
 ## Engine
-`engine.js`, `engine-worker.js` and `tools/` are documented in `docs/ENGINE.md`.
+`engines/` (versioned engines + books, `registry.js` names the champion), `engine-worker.js` and `tools/` are documented in `docs/ENGINE.md`. **Engine changes follow `docs/ENGINE_VERSIONING.md`**: new `engines/vN.js` copied from the champion, frozen versions (sha256 in the registry) are never edited, promotion only through `tools/bench.js`, results in `docs/ENGINE_LOG.md`.
 
 ## Rules (as implemented)
 - Cells 0–24, row-major. Win = 4 in a row/column/diagonal (28 lines).

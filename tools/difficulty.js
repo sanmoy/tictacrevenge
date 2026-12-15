@@ -2,10 +2,10 @@
 // and prints, at each X turn, how many X moves keep the forced win (out of all legal moves).
 // Usage: node --max-old-space-size=6000 tools/difficulty.js <lifeline 1|0> <openingCell> <lines> [seed]
 const fs = require('fs'), path = require('path');
-const E = require('../engine.js');
+const E = require('./engines').load().E; // ENGINE=vN, default champion
 const lifeline = process.argv[2] !== '0', open = +process.argv[3], L = +(process.argv[4] || 3);
 let seed = +(process.argv[5] || 1); const rnd = () => ((seed = (seed * 1103515245 + 12345) >>> 0) / 4294967296);
-const book = {}; for (const [k, e] of Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, 'book-data.json'))))) book[k] = e.m;
+const book = require('./engines').load().book;
 const ai = E.createEngine({ ttBits: 21 }), oracle = E.createEngine({ ttBits: 24 });
 for (let l = 0; l < L; l++) {
   let p = ai.child({ xb: 0, ob: 0, last: E.NONE, turn: 1, ll: !lifeline }, open);
